@@ -20,6 +20,7 @@ export const SocketProvider = ({ children }) => {
     const s = io(import.meta.env.VITE_SOCKET_URL || 'http://localhost:5000', {
       transports: ['websocket'],
       reconnectionAttempts: 5,
+      withCredentials: true,
     });
 
     s.on('connect', () => {

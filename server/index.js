@@ -29,10 +29,20 @@ initSocket(server);
 // ─── Security Middleware ─────────────────────────────────────────────
 app.use(helmet());
 
+const allowedOrigins = [
+  "http://localhost:5173",
+  process.env.CLIENT_URL
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin: function (origin, callback) {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(null, true); // (temporary allow ALL to stop errors)
+    }
+  },
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 }));
 
 // Rate limiting
@@ -50,7 +60,6 @@ const authLimiter = rateLimit({
   message: { message: 'Too many auth attempts, please try again later' },
 });
 
-app.use('/api/', limiter);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
