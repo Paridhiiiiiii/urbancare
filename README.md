@@ -9,7 +9,7 @@
 
 > A production-grade society maintenance platform with AI categorization, real-time WebSocket updates, recurring complaint intelligence, PWA support, and a beautiful glassmorphism UI.
 
-**[🚀 Live Demo](https://urbancare.vercel.app) · [📋 API Docs](#api-documentation) · [🛠 Setup Guide](#setup-guide) · [📐 System Design](#system-design)**
+**[🚀 Live Demo](https://urbancare-mocha.vercel.app) · [📋 API Docs](#api-documentation) · [🛠 Setup Guide](#setup-guide) · [📐 System Design](#system-design)**
 
 ---
 
